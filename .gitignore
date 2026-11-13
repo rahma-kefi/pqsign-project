@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.key
+*.pem
+*.sk
+results/*_raw.csv
