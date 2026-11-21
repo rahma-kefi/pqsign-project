@@ -4,3 +4,4 @@ __pycache__/
 *.pem
 *.sk
 results/*_raw.csv
+results/nist/
