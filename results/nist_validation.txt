@@ -1,0 +1,30 @@
+liboqs-python faulthandler is disabled
+Téléchargement SLH-DSA-sigVer-FIPS205 prompt
+Téléchargement SLH-DSA-sigVer-FIPS205 expectedResults
+Téléchargement SLH-DSA-sigGen-FIPS205 prompt
+Téléchargement SLH-DSA-sigGen-FIPS205 expectedResults
+SLH-DSA-SHA2-128f      sigGen  14/14
+SLH-DSA-SHA2-128f      sigVer  14/14
+SLH-DSA-SHA2-128s      sigGen  14/14
+SLH-DSA-SHA2-128s      sigVer  14/14
+SLH-DSA-SHA2-192f      sigGen  14/14
+SLH-DSA-SHA2-192f      sigVer  14/14
+SLH-DSA-SHA2-192s      sigGen  14/14
+SLH-DSA-SHA2-192s      sigVer  14/14
+SLH-DSA-SHA2-256f      sigGen  14/14
+SLH-DSA-SHA2-256f      sigVer  14/14
+SLH-DSA-SHA2-256s      sigGen  14/14
+SLH-DSA-SHA2-256s      sigVer  14/14
+SLH-DSA-SHAKE-128f     sigGen  14/14
+SLH-DSA-SHAKE-128f     sigVer  14/14
+SLH-DSA-SHAKE-128s     sigGen  14/14
+SLH-DSA-SHAKE-128s     sigVer  14/14
+SLH-DSA-SHAKE-192f     sigGen  14/14
+SLH-DSA-SHAKE-192f     sigVer  14/14
+SLH-DSA-SHAKE-192s     sigGen  14/14
+SLH-DSA-SHAKE-192s     sigVer  14/14
+SLH-DSA-SHAKE-256f     sigGen  14/14
+SLH-DSA-SHAKE-256f     sigVer  14/14
+SLH-DSA-SHAKE-256s     sigGen  14/14
+SLH-DSA-SHAKE-256s     sigVer  14/14
+TOTAL : 336/336 vecteurs NIST conformes
