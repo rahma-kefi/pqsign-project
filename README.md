@@ -1,7 +1,5 @@
 # pqsign : signature post-quantique SLH-DSA (FIPS 205)
 
-Mini-projet du module **Quantum Computing** (ENICarthage, Génie Informatique), encadré par Iyed Ben Slimen. Auteure : Rahma Kefi. Décembre 2026.
-
 Ce dépôt contient trois choses :
 
 1. **Un banc de mesures** qui compare les 12 jeux de paramètres de SLH-DSA (le standard NIST FIPS 205, signature construite uniquement avec des fonctions de hachage) à ECDSA et RSA : tailles des clés et des signatures, temps de génération de clés, de signature et de vérification.
