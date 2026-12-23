@@ -17,14 +17,14 @@ def cmd_algs(args):
 def cmd_keygen(args):
     for ext in ('.sk', '.pub'):  # ne rien écrire si l'un des deux existe déjà
         if os.path.exists(args.out + ext):
-            raise PqsignError(f'fichier existant : {args.out}{ext}')
+            raise PqsignError(f'file already exists: {args.out}{ext}')
     public_key, secret_key = core.keygen(args.alg)
     write_json(args.out + '.sk',
                {'format': KEY_FORMAT, 'type': 'secret', 'alg': args.alg, 'key': b64(secret_key)},
                secret=True)
     write_json(args.out + '.pub',
                {'format': KEY_FORMAT, 'type': 'public', 'alg': args.alg, 'key': b64(public_key)})
-    print(f'Clés écrites : {args.out}.pub et {args.out}.sk ({args.alg})')
+    print(f'Keys written: {args.out}.pub and {args.out}.sk ({args.alg})')
     return 0
 
 
@@ -37,7 +37,7 @@ def cmd_sign(args):
     if args.mode == 'digest':
         obj['hash'] = 'sha512'
     write_json(out, obj)
-    print(f'Signature écrite : {out} (mode {args.mode})')
+    print(f'Signature written: {out} (mode {args.mode})')
     return 0
 
 
@@ -45,11 +45,11 @@ def cmd_verify(args):
     alg, public_key = load_key(args.pub, 'public')
     sig_alg, mode, signature = load_sig(args.sig or args.file + '.sig')
     if sig_alg != alg:
-        raise PqsignError(f'la signature utilise {sig_alg} mais la clé publique est {alg}')
+        raise PqsignError(f'the signature uses {sig_alg} but the public key is {alg}')
     if core.verify_file(alg, public_key, args.file, signature, mode):
-        print(f'Signature VALIDE (mode {mode})')
+        print(f'Signature VALID (mode {mode})')
         return 0
-    print('Signature INVALIDE', file=sys.stderr)
+    print('Signature INVALID', file=sys.stderr)
     return 1
 
 
@@ -59,7 +59,7 @@ def cmd_export_key(args):
     if args.out:
         with open(args.out, 'x') as f:
             f.write(pem)
-        print('Clé publique PEM écrite :', args.out)
+        print('Public key PEM written:', args.out)
     else:
         print(pem, end='')
     return 0
@@ -68,10 +68,10 @@ def cmd_export_key(args):
 def cmd_export_sig(args):
     _, mode, signature = load_sig(args.sigfile)
     if mode != 'pure':
-        raise PqsignError("seules les signatures en mode 'pure' sont interopérables")
+        raise PqsignError("only signatures in 'pure' mode are interoperable")
     with open(args.out, 'xb') as f:
         f.write(signature)
-    print('Signature brute écrite :', args.out)
+    print('Raw signature written:', args.out)
     return 0
 
 
@@ -119,7 +119,7 @@ def main(argv=None):
     try:
         return args.func(args)
     except (PqsignError, OSError, ValueError, KeyError, AttributeError) as e:
-        print('Erreur :', e, file=sys.stderr)
+        print('Error:', e, file=sys.stderr)
         return 2
 
 
